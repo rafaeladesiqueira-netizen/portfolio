@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafaela Siqueira – UX Content Designer</title>
+<meta name="description" content="Portfólio de Rafaela Siqueira, UX Content Designer: transformo a complexidade dos produtos digitais em comunicação para pessoas reais.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rafaela Siqueira – Content Strategist">
+<meta property="og:description" content="UX é o meu ofício, marketing é a minha base e negócio é pra onde eu vou.">
+<!-- Depois de publicar, adicione: <meta property="og:image" content="https://SEU-SITE/foto.jpg"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8F5; --ink:#17110D; --muted:#6A5E55; --line:#E8DED5; --soft:#F3ECE5; --acc:#C2410C;
+  --dk:#120C08; --ember:#D9381E; --orange:#FF6A13; --caramel:#C98A3B; --cream:#F4EEE8;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+[data-theme="dark"]{--paper:#0B0908;--ink:#F4EEE8;--muted:#A99F96;--line:#2A2420;--soft:#141110;--acc:#FF6A13}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);line-height:1.06;letter-spacing:-.025em}
+h2{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:800}
+h2 em{font-style:normal;color:var(--acc)}
+strong{font-weight:700;color:var(--acc)}
+section{padding:88px 0}
+
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.logo{display:inline-flex;text-decoration:none}
+.logo b{width:16px;height:16px;border-radius:50%;margin-left:-6px;mix-blend-mode:screen}
+[data-theme="light"] .logo b{mix-blend-mode:multiply}
+.logo b:first-child{margin-left:0}
+.logo b:nth-child(1){background:var(--ember)}.logo b:nth-child(2){background:var(--orange)}.logo b:nth-child(3){background:var(--caramel)}
+.right{display:flex;align-items:center;gap:18px}
+nav{display:flex;gap:20px;font-size:.95rem}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:transparent;color:var(--ink);font:500 .85rem var(--body);padding:6px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.mode{border:1.5px solid var(--ink);background:transparent;color:var(--ink);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.mode svg{width:16px;height:16px}
+
+/* hero */
+.hero{padding:40px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hi{font:500 1.2rem var(--display);color:var(--acc);margin-bottom:14px}
+.hero h1{text-wrap:balance;font-size:clamp(1.7rem,3.2vw,2.8rem);font-weight:800;line-height:1.12}
+.hero p{margin-top:22px;max-width:44ch;font-size:1.1rem;color:var(--muted)}
+.w{font:inherit;color:inherit;background-color:transparent;border:0;padding:0 .06em;cursor:pointer;border-radius:.12em;
+  background-image:linear-gradient(var(--wc),var(--wc));background-repeat:no-repeat;background-position:0 94%;background-size:100% .13em;
+  transition:background-size .45s cubic-bezier(.2,.8,.2,1),color .3s;animation:wl .9s cubic-bezier(.2,.8,.2,1) both}
+.w[data-f="u"]{--wc:var(--ember);--wt:#fff;animation-delay:.7s}
+.w[data-f="m"]{--wc:var(--orange);--wt:var(--dk);animation-delay:1s}
+.w[data-f="p"]{--wc:var(--caramel);--wt:var(--dk);animation-delay:1.3s}
+.w.on{background-size:100% 100%;color:var(--wt)}
+@keyframes wl{from{background-size:0 .13em}}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;background:var(--orange);color:var(--dk);transition:transform .2s,background .2s}
+.btn.g{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-weight:500}
+.btn:hover{transform:translateY(-2px);background:var(--ember);color:#fff;border-color:var(--ember)}
+
+/* gráfico */
+.stage{--px:0;--py:0;position:relative;width:100%;max-width:520px;aspect-ratio:1;margin:0 auto}
+.glow{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--orange) 42%,transparent),transparent 68%);filter:blur(34px);opacity:.75;animation:pulse 6s ease-in-out infinite alternate}
+[data-theme="light"] .glow{opacity:.4}
+@keyframes pulse{to{transform:scale(1.12);opacity:.5}}
+.orbit{position:absolute;inset:0;border-radius:50%;border:1px dashed color-mix(in srgb,var(--ink) 26%,transparent);animation:spin 70s linear infinite}
+.orbit i{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%)}
+.orbit i:nth-child(1){left:50%;top:0;background:var(--orange);box-shadow:0 0 14px var(--orange)}
+.orbit i:nth-child(2){left:93%;top:75%;background:var(--ember);box-shadow:0 0 14px var(--ember)}
+.orbit i:nth-child(3){left:7%;top:75%;background:var(--caramel);box-shadow:0 0 14px var(--caramel)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ci{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen;opacity:.94;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),inset 0 -18px 40px rgba(0,0,0,.18);transition:opacity .45s}
+[data-theme="light"] .ci{mix-blend-mode:multiply}
+.ci.u{left:4%;top:6%;background:radial-gradient(circle at 30% 26%,color-mix(in srgb,var(--ember) 82%,#fff),var(--ember) 55%,color-mix(in srgb,var(--ember) 72%,#000));translate:calc(var(--px)*-12px) calc(var(--py)*-9px);animation:iu 1.5s cubic-bezier(.2,.8,.2,1) backwards,f1 9s ease-in-out 1.5s infinite alternate}
+.ci.m{left:38%;top:6%;background:radial-gradient(circle at 30% 26%,color-mix(in srgb,var(--orange) 82%,#fff),var(--orange) 55%,color-mix(in srgb,var(--orange) 78%,#000));translate:calc(var(--px)*10px) calc(var(--py)*-12px);animation:im 1.5s cubic-bezier(.2,.8,.2,1) backwards,f2 11s ease-in-out 1.5s infinite alternate}
+.ci.p{left:21%;top:34%;background:radial-gradient(circle at 30% 26%,color-mix(in srgb,var(--caramel) 82%,#fff),var(--caramel) 55%,color-mix(in srgb,var(--caramel) 72%,#000));translate:calc(var(--px)*-3px) calc(var(--py)*14px);animation:ip 1.5s cubic-bezier(.2,.8,.2,1) backwards,f3 10s ease-in-out 1.5s infinite alternate}
+@keyframes iu{from{transform:translate(-30%,-20%)}}
+@keyframes im{from{transform:translate(30%,-20%)}}
+@keyframes ip{from{transform:translate(0,30%)}}
+@keyframes f1{to{transform:translate(2.5%,3%)}}
+@keyframes f2{to{transform:translate(-3%,2.5%)}}
+@keyframes f3{to{transform:translate(2%,-3%)}}
+.stage.f-u .ci.m,.stage.f-u .ci.p,.stage.f-m .ci.u,.stage.f-m .ci.p,.stage.f-p .ci.u,.stage.f-p .ci.m{opacity:.2}
+.lb{position:absolute;font:800 clamp(.95rem,2.3vw,1.3rem)/1 var(--display);letter-spacing:-.01em;transition:transform .4s;pointer-events:none}
+.lb.u{left:10%;top:21%;color:#fff}.lb.m{right:8%;top:21%;color:var(--dk)}.lb.p{left:0;right:0;top:80%;text-align:center;color:var(--dk)}
+.stage.f-u .lb.u,.stage.f-m .lb.m,.stage.f-p .lb.p{transform:scale(1.18)}
+.stage.f-u .lb:not(.u),.stage.f-m .lb:not(.m),.stage.f-p .lb:not(.p){color:var(--ink)}
+.ring{position:absolute;left:31%;top:25%;width:38%;aspect-ratio:1;border-radius:50%;box-shadow:0 14px 44px rgba(0,0,0,.5);translate:calc(var(--px)*5px) calc(var(--py)*4px)}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--orange),var(--ember),var(--caramel),var(--orange));animation:spin 8s linear infinite}
+.foto{position:absolute;inset:4px;border-radius:50%;overflow:hidden;background:var(--soft)}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* cases */
+.cases{padding-top:24px}
+.cases h2{margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.case{position:relative;overflow:hidden;border-radius:28px;min-height:430px;padding:112px 28px 28px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.case svg{position:absolute;top:28px;right:28px;width:auto;height:auto;z-index:-1}
+.case small{display:flex;justify-content:space-between;gap:12px;font:700 .95rem var(--body);margin-bottom:8px}
+.case .yr{opacity:.75;font-weight:500}
+.case h3{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800}
+.case p{margin-top:10px;max-width:40ch;font-size:1rem;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{border:1.5px solid currentColor;border-radius:999px;padding:4px 14px;font-size:.88rem}
+.more{display:inline-block;margin-top:28px;font:800 1.4rem var(--display);color:var(--acc);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px;cursor:default}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* sobre */
+.sobre{background:var(--soft)}
+.sobre .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.txt{border-left:3px solid var(--orange);padding-left:28px}
+.txt p{color:var(--ink);margin-bottom:18px;font-size:1.12rem;line-height:1.7}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;font:800 1.15rem var(--display);color:var(--acc);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"–"}
+details .in2{padding-top:14px}
+
+/* carrosséis */
+
+/* habilidades: faixa que se move sozinha */
+
+/* depoimentos e certificações lado a lado */
+
+/* números */
+.nums{padding:56px 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:28px 20px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:800 clamp(2.4rem,5vw,3.8rem)/1 var(--display);letter-spacing:-.03em;background:linear-gradient(100deg,var(--orange),var(--ember));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fn{margin-top:14px;font-size:.82rem;color:var(--muted);max-width:80ch}
+.stat span{display:block;margin-top:10px;font-size:.9rem;line-height:1.35;color:var(--muted);max-width:24ch}
+
+/* cases em fundo preto, com grafismo de bolinhas */
+.case:nth-child(1){grid-column:span 4}
+.case:nth-child(2){grid-column:span 2}
+.case:nth-child(3){grid-column:span 2}
+.case:nth-child(4){grid-column:span 4}
+.case{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+
+/* carrosséis */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;position:relative;padding:2px}
+.car::-webkit-scrollbar{display:none}
+.car>*{scroll-snap-align:start;flex:0 0 calc((100% - 32px)/3)}
+.cnav{display:flex;align-items:center;gap:14px;margin-top:22px}
+.cnav>button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.cnav>button svg{width:18px;height:18px}
+.cnav>button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+.cnav>button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:8px;align-items:center}
+.dots button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:color-mix(in srgb,var(--ink) 28%,transparent);cursor:pointer;transition:width .3s,background .3s}
+.dots button[aria-current="true"]{width:28px;background:var(--orange)}
+.hab h2,.cert h2,.dep h2{margin-bottom:32px}
+.sk{border:1px solid var(--line);background:var(--soft);border-radius:28px;padding:28px}
+.ico{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin-bottom:18px;background:var(--orange);color:var(--dk)}
+.ico svg{width:28px;height:28px}
+.sk:nth-child(3n+1) .ico{background:var(--ember);color:#fff}
+.sk:nth-child(3n+3) .ico{background:var(--caramel)}
+.sk h3{font-size:1.4rem;margin-bottom:8px}
+.sk p{color:var(--muted);font-size:.98rem;line-height:1.5}
+.cert{background:var(--soft)}
+.certs{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.certs li{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border-radius:22px;background:var(--paper);border:1px solid var(--line)}
+.certs i{width:14px;height:14px;border-radius:50%;flex:none;margin-top:6px}
+.certs b{display:block;font-weight:500;line-height:1.3}
+.certs small{display:block;margin-top:4px;color:var(--muted);font-size:.9rem}
+.st{display:inline-block;margin-left:8px;border:1.5px solid var(--orange);color:var(--acc);border-radius:999px;padding:0 10px;font-size:.78rem}
+.dep .car>*{flex-basis:min(440px,84vw)}
+.note{color:var(--muted);font-size:.92rem;margin:-20px 0 28px}
+.tc{background:var(--soft);border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column}
+.tc .q{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:800 2rem/1 var(--display);color:var(--dk);margin-bottom:16px;padding-top:8px}
+.tc p{font-size:.97rem;color:var(--muted);flex:1}
+.who{margin-top:20px;font-size:.88rem;color:var(--muted);line-height:1.4}
+.who b{display:block;color:var(--ink);font-size:1rem}
+
+/* cases: cards clicáveis e página de cada case */
+a.case{text-decoration:none;transition:border-color .25s}
+a.case:hover{border-color:var(--orange)}
+.js a.case.rv.in:hover{transform:translateY(-4px)}
+.case .arr{position:absolute;top:28px;left:28px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--ink);transition:background .25s,border-color .25s,color .25s}
+.case .arr svg{position:static;width:18px;height:18px;z-index:auto}
+a.case:hover .arr{background:var(--orange);border-color:var(--orange);color:var(--dk)}
+.more{display:block;margin-top:36px}
+.other{display:block;margin-top:20px;border:1px solid var(--line);border-radius:28px;background:var(--soft);padding:28px;text-decoration:none;color:var(--ink);transition:border-color .2s}
+.other:hover{border-color:var(--orange)}
+.other h3{font-size:clamp(1.3rem,2.4vw,1.8rem);margin-bottom:10px;max-width:30ch}
+.other p{max-width:70ch;line-height:1.6}
+.other .go{display:inline-block;margin-top:16px;color:var(--acc);font-weight:700}
+.cv{max-width:860px;padding:40px 24px 96px}
+.cvback{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:.95rem;margin-bottom:32px}
+.cvback:hover{color:var(--ink)}
+.cvback svg{width:18px;height:18px}
+.cvh{position:relative}
+.cv h1:focus{outline:none}
+.cvh .gfx{position:absolute;top:0;right:0;color:var(--ink)}
+.cvco{color:var(--acc);font:500 1.15rem var(--display);margin-bottom:12px}
+.cv h1{font-size:clamp(2.1rem,5.2vw,3.6rem);font-weight:800;line-height:1.06;max-width:15ch;margin-bottom:22px}
+.meta{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.meta dt{font-size:.82rem;color:var(--muted)}
+.meta dd{margin:0;font-size:1rem}
+.cvnote{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:12px 16px;font-size:.92rem;color:var(--muted);margin-top:24px}
+.cvs{margin-top:48px;padding:0}
+.cvs h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.cvs h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--orange);flex:none}
+.cvs:nth-of-type(3n+1) h2::before{background:var(--ember)}
+.cvs:nth-of-type(3n+3) h2::before{background:var(--caramel)}
+.cvs p{color:var(--ink);font-size:1.08rem;line-height:1.7;margin-bottom:14px}
+.cvs ul{padding-left:1.3rem}
+.cvs li{margin:8px 0;font-size:1.05rem;line-height:1.6}
+.cvs ul ul{margin-top:6px}
+.lead{color:var(--acc);font-weight:700}
+.steps{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.steps li{display:flex;gap:14px;margin:0;background:var(--soft);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+.steps i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 .85rem var(--display);color:var(--dk)}
+.steps h3{font-size:1.05rem;margin-bottom:4px}
+.steps p{font-size:.97rem;margin:0;line-height:1.55}
+.conf{font-size:.85rem;color:var(--muted);font-style:italic;margin-top:56px}
+.cvnext{display:block;margin-top:40px;padding:28px;border:1px solid var(--line);border-radius:28px;background:var(--soft);text-decoration:none;color:var(--ink);transition:border-color .2s}
+.cvnext:hover{border-color:var(--orange)}
+.cvnext span{display:block;color:var(--muted);font-size:.9rem;margin-bottom:6px}
+.cvnext strong{font:800 clamp(1.4rem,3vw,2.1rem)/1.1 var(--display);color:var(--ink)}
+
+/* imagens dos cases */
+.fig{margin:24px 0 0}
+.fig .zoom{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--soft);cursor:zoom-in}
+.fig img,.fig video{display:block;width:100%;height:auto}
+.fig video{border-radius:20px;border:1px solid var(--line);background:var(--soft)}
+.fig figcaption{margin-top:10px;font-size:.88rem;color:var(--muted);font-style:italic}
+.fig.pre{margin:0 0 8px}
+.phone{margin:32px 0 0;display:flex;flex-direction:column;align-items:center}
+.ph-frame{width:min(280px,72vw);background:var(--ink);border-radius:2.4rem;padding:10px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ph-frame::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:34%;height:18px;background:var(--ink);border-radius:0 0 14px 14px;z-index:2}
+.ph-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:1.9rem;background:#fff}
+.ph-track::-webkit-scrollbar{display:none}
+.ph-track>*{flex:0 0 100%;scroll-snap-align:start}
+.ph-track img{display:block;width:100%;height:auto}
+.phone .cnav{justify-content:center}
+.phone figcaption{margin-top:12px;font-size:.88rem;color:var(--muted);font-style:italic;text-align:center}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.94);overflow:auto;display:none;padding:64px 16px 32px}
+#lb.on{display:block}
+#lb img{display:block;margin:0 auto;max-width:100%;height:auto;cursor:zoom-in;border-radius:8px;background:#fff}
+#lb img.z{max-width:none;width:2000px;cursor:zoom-out}
+#lb button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:1.5px solid #F4EEE8;background:rgba(0,0,0,.6);color:#F4EEE8;font:500 1.3rem var(--body);cursor:pointer;z-index:2}
+
+/* contato */
+.contato{background:var(--soft);position:relative;overflow:hidden}
+.contato h2{max-width:16ch}
+.contato p{margin-top:18px;color:var(--muted);max-width:40ch;position:relative}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;position:relative}
+.links a{padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:700;background:var(--orange);color:var(--dk);transition:transform .2s,background .2s}
+.links a+a{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-weight:500}
+.links a:hover{transform:translateY(-2px);background:var(--ember);color:#fff;border-color:var(--ember)}
+.contato .bg{position:absolute;right:-8%;bottom:-30%;width:min(520px,70vw);aspect-ratio:1;opacity:.55}
+.bg i{position:absolute;width:58%;aspect-ratio:1;border-radius:50%;mix-blend-mode:screen}
+[data-theme="light"] .bg i{mix-blend-mode:multiply}
+.bg i:nth-child(1){left:4%;top:6%;background:var(--ember)}
+.bg i:nth-child(2){left:38%;top:6%;background:var(--orange)}
+.bg i:nth-child(3){left:21%;top:34%;background:var(--caramel)}
+footer{background:var(--soft);color:var(--muted);font-size:.9rem;padding:0 0 32px}
+
+@media (max-width:1000px){
+  .certs{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hero .wrap,.sobre .wrap{grid-template-columns:1fr;gap:32px}
+  .hero{padding:24px 0 8px}
+  .grid{grid-template-columns:1fr}
+  .case:nth-child(n){grid-column:auto;min-height:340px}
+  section{padding:64px 0}
+  nav{display:none}
+  .txt{padding-left:20px}
+  .steps{grid-template-columns:1fr}
+  .cvh .gfx{display:none}
+  .hero h1{font-size:1.6rem}
+  .car>*{flex-basis:84%}
+  .certs{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .stat:nth-child(1){grid-column:1/-1;border-top:0}
+  .stat:nth-child(odd):not(:first-child){border-left:1px solid var(--line);padding-left:20px}
+  .stage{order:-1;width:128px;max-width:128px;margin:0}
+  .glow,.orbit,.ci,.lb{display:none}
+  .ring{left:0;top:0;width:100%;translate:none}
+}
+@media (max-width:400px){
+  .hero h1{font-size:1.45rem}
+}
+@media (max-width:340px){
+  .hero h1{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .ci,.orbit,.ring::before,.glow,.w{animation:none!important}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Rafaela Siqueira"><b></b><b></b><b></b></a>
+    <div class="right">
+      <nav aria-label="Principal">
+        <a href="#cases" data-t="nav1">Projetos</a>
+        <a href="#sobre" data-t="nav2">Sobre mim</a>
+        <a href="#habilidades" data-t="nav3">Habilidades</a>
+        <a href="#contato" data-t="nav4">Contato</a>
+      </nav>
+      <button class="mode" id="mode" type="button" aria-label="Tema"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z" fill="currentColor"/></svg></button>
+      <div class="lang" role="group" aria-label="Idioma / Language / Idioma">
+        <button type="button" data-l="pt">PT</button>
+        <button type="button" data-l="en">EN</button>
+        <button type="button" data-l="es">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <div class="hi" data-t="hi">Oi, eu sou a Rafa!</div>
+        <h1 id="h1" data-h="h1"></h1>
+        <p data-t="intro"></p>
+        <div class="btns">
+          <a class="btn" href="#cases" data-t="b1">Conhecer projetos</a>
+          <a class="btn g" id="res" href="https://docs.google.com/document/d/15nPvM0Uf1Ml3saRARzwqz2xZISaxkPhc/edit?usp=sharing" target="_blank" rel="noopener" data-t="b2">Abrir currículo</a>
+        </div>
+      </div>
+
+      <div class="stage" id="stage" role="img" aria-label="">
+        <div class="glow"></div>
+        <div class="orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="ci u"></div><div class="ci m"></div><div class="ci p"></div>
+        <span class="lb u" aria-hidden="true">UX</span><span class="lb m" aria-hidden="true">Marketing</span><span class="lb p" aria-hidden="true" data-t="prod">Produto</span>
+        <div class="ring"><div class="foto"><img src="foto.jpg" alt="" width="420" height="420"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="nums" id="numeros">
+    <div class="wrap">
+      <div class="stats" id="stats">
+        <div class="stat"><b id="usr" data-n="1" data-s=" mi+">1 mi+</b><span data-t="m0"></span></div>
+        <div class="stat"><b data-n="5" data-s="+">5+</b><span data-t="m1"></span></div>
+        <div class="stat"><b data-n="7" data-s="">7</b><span data-t="m2"></span></div>
+        <div class="stat"><b data-n="5" data-s="%">5%</b><span data-t="m3"></span></div>
+        <div class="stat"><b data-n="15" data-s="%">15%</b><span data-t="m4"></span></div>
+      </div>
+      <p class="fn" data-t="fn"></p>
+    </div>
+  </section>
+
+  <section class="cases" id="cases">
+    <div class="wrap">
+      <h2 data-h="cases"></h2>
+      <div class="grid">
+        <a class="case rv" href="#projeto-guia-conteudo-ifood">
+          <svg width="168" height="56" viewBox="0 0 168 56" fill="currentColor" aria-hidden="true"><circle cx="14" cy="14" r="8" opacity=".16"/><circle cx="42" cy="14" r="8" opacity=".16"/><circle cx="70" cy="14" r="8" opacity=".16"/><circle cx="98" cy="14" r="8" style="fill:var(--ember)"/><circle cx="126" cy="14" r="8" style="fill:var(--ember)"/><circle cx="154" cy="14" r="8" style="fill:var(--ember)"/><circle cx="14" cy="42" r="8" opacity=".16"/><circle cx="42" cy="42" r="8" opacity=".16"/><circle cx="70" cy="42" r="8" style="fill:var(--ember)"/><circle cx="98" cy="42" r="8" style="fill:var(--ember)"/><circle cx="126" cy="42" r="8" style="fill:var(--ember)"/><circle cx="154" cy="42" r="8" style="fill:var(--ember)"/></svg><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <small><span data-t="k1"></span><span class="yr">2022</span></small>
+          <h3 data-t="c1t"></h3>
+          <p data-t="c1p"></p>
+          <div class="tags"><span data-t="c1a"></span><span data-t="c1b"></span><span data-t="c1c"></span></div>
+        </a>
+        <a class="case rv" href="#projeto-cross-sell-mercado-pago">
+          <svg width="84" height="56" viewBox="0 0 84 56" fill="currentColor" aria-hidden="true"><circle cx="14" cy="14" r="8" style="fill:var(--orange)"/><circle cx="42" cy="14" r="8" style="fill:var(--orange)"/><circle cx="70" cy="14" r="8" style="fill:var(--orange)"/><circle cx="14" cy="42" r="8" opacity=".16"/><circle cx="42" cy="42" r="8" style="fill:var(--orange)"/><circle cx="70" cy="42" r="8" style="fill:var(--orange)"/></svg><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <small><span data-t="k2"></span><span class="yr">2024</span></small>
+          <h3 data-t="c2t"></h3>
+          <p data-t="c2p"></p>
+          <div class="tags"><span data-t="c2a"></span><span data-t="c2b"></span><span data-t="c2c"></span></div>
+        </a>
+        <a class="case rv" href="#projeto-mgm-mercado-pago">
+          <svg width="112" height="56" viewBox="0 0 112 56" fill="currentColor" aria-hidden="true"><circle cx="14" cy="14" r="8" opacity=".16"/><circle cx="42" cy="14" r="8" opacity=".16"/><circle cx="70" cy="14" r="8" style="fill:var(--caramel)"/><circle cx="98" cy="14" r="8" style="fill:var(--caramel)"/><circle cx="14" cy="42" r="8" opacity=".16"/><circle cx="42" cy="42" r="8" style="fill:var(--caramel)"/><circle cx="70" cy="42" r="8" style="fill:var(--caramel)"/><circle cx="98" cy="42" r="8" style="fill:var(--caramel)"/></svg><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <small><span data-t="k3"></span><span class="yr">2024</span></small>
+          <h3 data-t="c3t"></h3>
+          <p data-t="c3p"></p>
+          <div class="tags"><span data-t="c3a"></span><span data-t="c3b"></span><span data-t="c3c"></span></div>
+        </a>
+        <a class="case rv" href="#projeto-naming-99-app">
+          <svg width="168" height="56" viewBox="0 0 168 56" fill="currentColor" aria-hidden="true"><circle cx="14" cy="14" r="8" opacity=".16"/><circle cx="42" cy="14" r="8" opacity=".16"/><circle cx="70" cy="14" r="8" style="fill:var(--orange)"/><circle cx="98" cy="14" r="8" style="fill:var(--orange)"/><circle cx="126" cy="14" r="8" style="fill:var(--orange)"/><circle cx="154" cy="14" r="8" style="fill:var(--orange)"/><circle cx="14" cy="42" r="8" opacity=".16"/><circle cx="42" cy="42" r="8" opacity=".16"/><circle cx="70" cy="42" r="8" opacity=".16"/><circle cx="98" cy="42" r="8" style="fill:var(--orange)"/><circle cx="126" cy="42" r="8" style="fill:var(--orange)"/><circle cx="154" cy="42" r="8" style="fill:var(--orange)"/></svg><span class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          <small><span data-t="k4"></span><span class="yr">2021</span></small>
+          <h3 data-t="c4t"></h3>
+          <p data-t="c4p"></p>
+          <div class="tags"><span data-t="c4a"></span><span data-t="c4b"></span><span data-t="c4c"></span></div>
+        </a>
+      </div>
+      <h3 class="more" data-t="more">Outros projetos</h3>
+      <a class="other" href="https://thainaramiranda.notion.site/Palavras-que-ofendem-guia-de-escrita-inclusiva-e-n-o-discriminat-ria-b1a68289382e426294e468c6ecaf057e" target="_blank" rel="noopener">
+        <h3>Palavras que ofendem: guia de escrita inclusiva e não discriminatória</h3>
+        <p>Projeto colaborativo que reúne e justifica mais de 70 termos que podem ser racistas, machistas, capacitistas ou etaristas — e sugere formas de comunicar sem ofender. O que começou como uma lista de termos para evitar linguagem racista em produtos digitais viralizou com quase 700 reações e 52 mil impressões no LinkedIn, resultando em um convite para co-criar este guia ao lado de Thainara Sanchez, Petra Henning e Amyris Fernandez.</p>
+        <div class="tags"><span>Escrita inclusiva</span><span>UX Writing</span><span>Acessibilidade</span><span>Projeto colaborativo</span></div>
+        <span class="go" data-t="oa">Ler o guia</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="sobre" id="sobre">
+    <div class="wrap">
+      <div>
+        <h2 data-h="sh"></h2>
+        
+      </div>
+      <div class="txt">
+        <p data-h="a1"></p>
+        <p data-h="a2"></p>
+        <p data-h="a3"></p>
+        <details>
+          <summary data-t="dq"></summary>
+          <div class="in2">
+            <p data-t="d1"></p>
+            <p data-h="d2"></p>
+            <p data-h="d3"></p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="hab" id="habilidades">
+    <div class="wrap">
+      <h2 data-h="hh"></h2>
+      <div class="car" id="car1">
+        <article class="sk"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><circle cx="11" cy="11" r="2"/></svg></div><h3 data-t="s1t"></h3><p data-t="s1d"></p></article>
+        <article class="sk"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/></svg></div><h3 data-t="s2t"></h3><p data-t="s2d"></p></article>
+        <article class="sk"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/></svg></div><h3 data-t="s3t"></h3><p data-t="s3d"></p></article>
+        <article class="sk"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3 data-t="s4t"></h3><p data-t="s4d"></p></article>
+        <article class="sk"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg></div><h3 data-t="s5t"></h3><p data-t="s5d"></p></article>
+        <article class="sk"><div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4h3l7 4V6L6 10z"/><path d="M16 9c1.5 1 1.5 5 0 6"/></svg></div><h3 data-t="s6t"></h3><p data-t="s6d"></p></article>
+      </div>
+      <div class="cnav"><button type="button" id="p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="dots" id="d1"></div><button type="button" id="n1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="cert" id="certificacoes">
+    <div class="wrap">
+      <h2 data-h="xh"></h2>
+      <ul class="certs" id="certs"></ul>
+    </div>
+  </section>
+
+  <section class="dep" id="depoimentos">
+    <div class="wrap">
+      <h2 data-h="th"></h2>
+      <p class="note" data-t="tn"></p>
+      <div class="car" id="car2" tabindex="0" role="region" aria-label="Depoimentos"></div>
+      <div class="cnav"><button type="button" id="p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="dots" id="d2"></div><button type="button" id="n2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="contato" id="contato">
+    <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap" style="position:relative">
+      <h2 data-h="ch"></h2>
+      <p data-t="cp"></p>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/rafaela-siqueira/" target="_blank" rel="noopener" data-t="li"></a>
+        <a href="mailto:rafaelade.siqueira@gmail.com" data-t="mail"></a>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="caseview" hidden></div>
+
+<footer><div class="wrap">© 2026 Rafaela Siqueira. Rio de Janeiro.</div></footer>
+
+<script>
+(function(){
+  var T={
+  pt:{go:"Ir para",phl:"Tela anterior",phn:"Próxima tela",zoom:"Ampliar imagem",close:"Fechar",cvb:"Voltar para os projetos",cvn:"Próximo projeto",cvr:"Cargo",cvt:"Ferramentas",cvp:"",oa:"Ler o guia",us:" mi+",m0:"de pessoas impactadas ao longo da carreira*",fn:"*Estimativa conservadora feita por IA com base na minha trajetória (Mercado Pago, 99, Sympla, iFood e VTEX). Não é um dado oficial.",pause:"Pausar movimento",play:"Retomar movimento",nav1:"Projetos",nav2:"Sobre mim",nav3:"Habilidades",nav4:"Contato",
+    hi:"Oi, eu sou a Rafa!",tl:"Transformo a complexidade dos produtos digitais em",rot:["comunicação acessível","experiências humanizadas","tarefas simples"],th:"O que dizem <em>sobre mim</em>",tn:"",xh:"Minhas <em>certificações</em>",st:"Cursando",prev:"Depoimento anterior",next:"Próximo depoimento",cp:"Estou aberta a projetos, ideias ou oportunidades.",ch:"Me conta sobre seu <em>desafio</em>!",li:"Enviar mensagem",mail:"Enviar e-mail",s1t:"Content design",s1d:"Microcopy, guias de escrita, localização (PT-ES), arquitetura de informação, pesquisas.",s2t:"IA generativa",s2d:"Otimização de conteúdo, geração de peças, criação de agentes e testes automatizados.",s3t:"Gestão de stakeholders",s3d:"Facilitação de processos, negociação e defesa de soluções de conteúdo.",s4t:"Métricas",s4d:"Análise de funis de conversão, comportamento de usuários, CES, CSAT.",s5t:"Colaboração multidisciplinar",s5d:"Trabalho conjunto com times de produto, engenharia e design.",s6t:"Marketing e redação",s6d:"Estratégia de copy multicanal e inbound com foco em SEO, conversão e growth.",res:"https://docs.google.com/document/d/15nPvM0Uf1Ml3saRARzwqz2xZISaxkPhc/edit?usp=sharing",cn:["Gestão de projetos com metodologias ágeis","UI design","MBA em Design Thinking e Gestão de Negócios"],
+    h1:"<button type=\"button\" class=\"w\" data-f=\"u\">UX</button> é o meu ofício, <button type=\"button\" class=\"w\" data-f=\"m\">marketing</button> é a minha base e <button type=\"button\" class=\"w\" data-f=\"p\">negócio</button> é pra onde eu vou.",
+    intro:"Content Strategist em produtos digitais de alta escala, no Rio de Janeiro.",
+    prod:"Produto",b1:"Conhecer projetos",b2:"Abrir currículo",
+    cases:"Projetos em <em>destaque</em>",
+    k1:"Plataforma",c1t:"Guia de Conteúdo",c1p:"Estratégia que fortaleceu a autonomia de Product Designers e escalou a consistência e eficiência de comunicação na plataforma.",c1a:"Estratégia de Conteúdo",c1b:"Guia de Estilo",c1c:"Logística",
+    k2:"Fintech",c2t:"Estratégia de cross-sell",c2p:"Transformação de telas de confirmação em um canal de aquisição, otimizado com suporte de IA Generativa.",c2a:"IA Generativa",c2b:"Microcopy",c2c:"Conversão",
+    k3:"Fintech",c3t:"Member Get Member",c3p:"Reestruturação do posicionamento e fluxo de comunicação do programa de aquisição de novos membros dentro do app.",c3a:"Localização",c3b:"LATAM",c3c:"Growth",
+    k4:"Marketplace",c4t:"Naming de produto",c4p:"Criação de nome e comunicação da funcionalidade, com pesquisas, ideação e revisão de microcopy.",c4a:"Nomenclatura",c4b:"UX Writing",c4c:"Acessibilidade",
+    more:"Outros projetos",
+    sh:"Sobre <em>mim</em>",
+    m1:"anos de experiência de ponta a ponta",m2:"anos em comunicação e marketing",m3:"de share em pedidos de cartão de crédito",m4:"de satisfação (CSAT) em fluxos críticos",
+    a1:"Tenho mais de <strong>5 anos de experiência</strong> de ponta a ponta em big techs como <strong>Mercado Livre</strong>, <strong>iFood</strong> e <strong>99</strong>.",
+    a2:"Minha jornada começou na <strong>Comunicação e Marketing</strong>, onde atuei por <strong>7 anos</strong>. Essa base me deu a <strong>visão crítica</strong> para criar experiências que falam com as pessoas e movem <strong>ponteiros de negócio</strong>.",
+    a3:"Unindo narrativa e estratégia, já liderei projetos que garantiram <strong>5% de share em pedidos de cartão de crédito</strong> e aumentaram em <strong>15% a satisfação de usuários (CSAT)</strong> em fluxos críticos. Atualmente, exploro a <strong>IA Generativa</strong> para otimizar processos e acelerar ciclos: da geração de <strong>microcopy</strong> à prototipação de <strong>wireframes</strong>, como este portfólio!",
+    dq:"Mas quem é a Rafaela como pessoa?",d1:"Legal que você expandiu essa seção!",
+    d2:"Tenho 33 anos, moro no Rio de Janeiro e sou apaixonada pela escrita humana, com <strong>ritmo, sentimentos, pensamentos</strong> e tudo mais! Quando eu era criança, transformava meus sonhos em pequenos contos...",
+    d3:"Além disso, adoro ar livre, <strong>tenho muita energia pra viver</strong> e sou uma planejadora nata de viagens. Minha outra ocupação é o baralho cigano e meu sonho grande é ter uma agência de viagens.",
+    hh:"Minhas <em>habilidades</em>",
+    sk:"Microcopy, guias de escrita, localização (PT-ES), arquitetura de informação, pesquisas.",
+    t1:"Estratégia de conteúdo",t2:"Guia de estilo",t3:"IA Generativa",t4:"Naming",t5:"Acessibilidade",t6:"Voz e tom",t7:"Português e espanhol",t8:"MBA em Design Thinking",
+    aria:"Foto de Rafaela no centro de três círculos que se sobrepõem: UX, Marketing e Produto",grp:"Destacar uma área no gráfico",mode:"Alternar entre fundo preto e claro"},
+  en:{go:"Go to",phl:"Previous screen",phn:"Next screen",zoom:"Enlarge image",close:"Close",cvb:"Back to projects",cvn:"Next project",cvr:"Role",cvt:"Tools",cvp:"This case study is available in Portuguese only.",oa:"Read the guide",us:"M+",m0:"people reached across my career*",fn:"*Conservative estimate made by AI based on my career path (Mercado Pago, 99, Sympla, iFood and VTEX). Not an official figure.",pause:"Pause motion",play:"Resume motion",nav1:"Projects",nav2:"About me",nav3:"Skills",nav4:"Contact",
+    hi:"Hi, I'm Rafa!",tl:"I turn the complexity of digital products into",rot:["accessible communication","humanized experiences","simple tasks"],th:"What they say <em>about me</em>",tn:"Recommendations, shown in their original language (Portuguese).",xh:"My <em>certifications</em>",st:"In progress",prev:"Previous recommendation",next:"Next recommendation",cp:"I'm open to projects, ideas or opportunities.",ch:"Tell me about your <em>challenge</em>!",li:"Send message",mail:"Send an email",s1t:"Content design",s1d:"Microcopy, writing guides, localization (PT-ES), information architecture, research.",s2t:"Generative AI",s2d:"Content optimization, piece generation, agent creation and automated testing.",s3t:"Stakeholder management",s3d:"Process facilitation, negotiation and advocacy for content solutions.",s4t:"Metrics",s4d:"Analysis of conversion funnels, user behavior, CES, CSAT.",s5t:"Multidisciplinary collaboration",s5d:"Joint work with product, engineering and design teams.",s6t:"Marketing and copywriting",s6d:"Multichannel copy and inbound strategy focused on SEO, conversion and growth.",res:"https://drive.google.com/file/d/13UyuVdmyZtaxNAsKt_pz6kM7W01JeJeR/view",cn:["Project management with agile methodologies","UI design","MBA in Design Thinking and Business Management"],
+    h1:"<button type=\"button\" class=\"w\" data-f=\"u\">UX</button> is my craft, <button type=\"button\" class=\"w\" data-f=\"m\">marketing</button> is my foundation and <button type=\"button\" class=\"w\" data-f=\"p\">business</button> is where I'm headed.",
+    intro:"Content Strategist for high-scale digital products, based in Rio de Janeiro.",
+    prod:"Product",b1:"See projects",b2:"Open résumé",
+    cases:"Featured <em>projects</em>",
+    k1:"Platform",c1t:"Content Guide",c1p:"A strategy that strengthened the autonomy of Product Designers and scaled the consistency and efficiency of communication across the platform.",c1a:"Content Strategy",c1b:"Style Guide",c1c:"Logistics",
+    k2:"Fintech",c2t:"Cross-sell strategy",c2p:"Turning confirmation screens into an acquisition channel, optimized with the support of Generative AI.",c2a:"Generative AI",c2b:"Microcopy",c2c:"Conversion",
+    k3:"Fintech",c3t:"Member Get Member",c3p:"Repositioning and rebuilding the communication flow of the in-app program for acquiring new members.",c3a:"Localization",c3b:"LATAM",c3c:"Growth",
+    k4:"Marketplace",c4t:"Product naming",c4p:"Naming and communication for a new feature, with research, ideation and microcopy review.",c4a:"Naming",c4b:"UX Writing",c4c:"Accessibility",
+    more:"More projects",
+    sh:"About <em>me</em>",
+    m1:"years of end-to-end experience",m2:"years in communication and marketing",m3:"share of credit card orders",m4:"increase in satisfaction (CSAT) in critical flows",
+    a1:"I have over <strong>5 years of end-to-end experience</strong> at big techs like <strong>Mercado Livre</strong>, <strong>iFood</strong> and <strong>99</strong>.",
+    a2:"My journey began in <strong>Communication and Marketing</strong>, where I worked for <strong>7 years</strong>. That base gave me the <strong>critical eye</strong> to create experiences that speak to people and move <strong>business needles</strong>.",
+    a3:"Combining narrative and strategy, I have led projects that secured a <strong>5% share of credit card orders</strong> and raised <strong>user satisfaction (CSAT) by 15%</strong> in critical flows. Today I explore <strong>Generative AI</strong> to optimize processes and speed up cycles: from generating <strong>microcopy</strong> to prototyping <strong>wireframes</strong>, like this portfolio!",
+    dq:"But who is Rafaela as a person?",d1:"Nice that you expanded this section!",
+    d2:"I'm 33, I live in Rio de Janeiro and I love human writing, with <strong>rhythm, feelings, thoughts</strong> and everything else! As a kid, I turned my dreams into little stories...",
+    d3:"I also love the outdoors, <strong>I have a lot of energy for life</strong> and I'm a born travel planner. My other occupation is reading gypsy cards, and my big dream is to own a travel agency.",
+    hh:"My <em>skills</em>",
+    sk:"Microcopy, writing guidelines, localization (PT-ES), information architecture, research.",
+    t1:"Content strategy",t2:"Style guide",t3:"Generative AI",t4:"Naming",t5:"Accessibility",t6:"Voice and tone",t7:"Portuguese and Spanish",t8:"MBA in Design Thinking",
+    aria:"Photo of Rafaela at the center of three overlapping circles: UX, Marketing and Product",grp:"Highlight an area in the graphic",mode:"Switch between black and light background"},
+  es:{go:"Ir a",phl:"Pantalla anterior",phn:"Pantalla siguiente",zoom:"Ampliar imagen",close:"Cerrar",cvb:"Volver a los proyectos",cvn:"Próximo proyecto",cvr:"Cargo",cvt:"Herramientas",cvp:"Este caso está disponible solo en portugués.",oa:"Leer la guía",us:" M+",m0:"personas impactadas a lo largo de mi carrera*",fn:"*Estimación conservadora hecha por IA a partir de mi trayectoria (Mercado Pago, 99, Sympla, iFood y VTEX). No es un dato oficial.",pause:"Pausar movimiento",play:"Reanudar movimiento",nav1:"Proyectos",nav2:"Sobre mí",nav3:"Habilidades",nav4:"Contacto",
+    hi:"¡Hola, soy Rafa!",tl:"Transformo la complejidad digital en",rot:["comunicación accesible","experiencias humanizadas","tareas simples"],th:"Lo que dicen <em>sobre mí</em>",tn:"Recomendaciones en su idioma original (portugués).",xh:"Mis <em>certificaciones</em>",st:"En curso",prev:"Recomendación anterior",next:"Recomendación siguiente",cp:"Estoy abierta a proyectos, ideas u oportunidades.",ch:"¿<em>Hablamos</em>?",li:"Enviar mensaje",mail:"Enviar correo",s1t:"Content design",s1d:"Microcopy, guías de escritura, localización (PT-ES), arquitectura de información, investigación.",s2t:"IA generativa",s2d:"Optimización de contenido, generación de piezas, creación de agentes y pruebas automatizadas.",s3t:"Gestión de stakeholders",s3d:"Facilitación de procesos, negociación y defensa de soluciones de contenido.",s4t:"Métricas",s4d:"Análisis de embudos de conversión, comportamiento de usuarios, CES, CSAT.",s5t:"Colaboración multidisciplinaria",s5d:"Trabajo conjunto con equipos de producto, ingeniería y diseño.",s6t:"Marketing y redacción",s6d:"Estrategia de copy multicanal e inbound con enfoque en SEO, conversión y growth.",res:"https://drive.google.com/file/d/13UyuVdmyZtaxNAsKt_pz6kM7W01JeJeR/view",cn:["Gestión de proyectos con metodologías ágiles","UI design","MBA en Design Thinking y Gestión de Negocios"],
+    h1:"<button type=\"button\" class=\"w\" data-f=\"u\">UX</button> es mi oficio, <button type=\"button\" class=\"w\" data-f=\"m\">marketing</button> es mi base y <button type=\"button\" class=\"w\" data-f=\"p\">negocio</button> es hacia donde voy.",
+    intro:"Content Strategist en productos digitales de gran escala, desde Río de Janeiro.",
+    prod:"Producto",b1:"Conocer proyectos",b2:"Abrir currículum",
+    cases:"Proyectos <em>destacados</em>",
+    k1:"Plataforma",c1t:"Guía de Contenido",c1p:"Una estrategia que fortaleció la autonomía de los Product Designers y escaló la consistencia y la eficiencia de la comunicación en la plataforma.",c1a:"Estrategia de Contenido",c1b:"Guía de Estilo",c1c:"Logística",
+    k2:"Fintech",c2t:"Estrategia de cross-sell",c2p:"Transformación de pantallas de confirmación en un canal de adquisición, optimizado con apoyo de IA Generativa.",c2a:"IA Generativa",c2b:"Microcopy",c2c:"Conversión",
+    k3:"Fintech",c3t:"Member Get Member",c3p:"Reestructuración del posicionamiento y del flujo de comunicación del programa de adquisición de nuevos miembros dentro de la app.",c3a:"Localización",c3b:"LATAM",c3c:"Growth",
+    k4:"Marketplace",c4t:"Naming de producto",c4p:"Creación del nombre y la comunicación de la funcionalidad, con investigación, ideación y revisión de microcopy.",c4a:"Nomenclatura",c4b:"UX Writing",c4c:"Accesibilidad",
+    more:"Otros proyectos",
+    sh:"Sobre <em>mí</em>",
+    m1:"años de experiencia de punta a punta",m2:"años en comunicación y marketing",m3:"de share en pedidos con tarjeta de crédito",m4:"de satisfacción (CSAT) en flujos críticos",
+    a1:"Tengo más de <strong>5 años de experiencia</strong> de punta a punta en big techs como <strong>Mercado Libre</strong>, <strong>iFood</strong> y <strong>99</strong>.",
+    a2:"Mi camino empezó en <strong>Comunicación y Marketing</strong>, donde trabajé <strong>7 años</strong>. Esa base me dio la <strong>visión crítica</strong> para crear experiencias que hablan con las personas y mueven <strong>indicadores de negocio</strong>.",
+    a3:"Uniendo narrativa y estrategia, lideré proyectos que garantizaron <strong>5% de share en pedidos con tarjeta de crédito</strong> y aumentaron un <strong>15% la satisfacción de los usuarios (CSAT)</strong> en flujos críticos. Actualmente exploro la <strong>IA Generativa</strong> para optimizar procesos y acelerar ciclos: desde la generación de <strong>microcopy</strong> hasta el prototipado de <strong>wireframes</strong>, ¡como este portafolio!",
+    dq:"¿Pero quién es Rafaela como persona?",d1:"¡Qué bueno que expandiste esta sección!",
+    d2:"Tengo 33 años, vivo en Río de Janeiro y me apasiona la escritura humana, con <strong>ritmo, sentimientos, pensamientos</strong> ¡y mucho más! Cuando era niña, transformaba mis sueños en pequeños cuentos...",
+    d3:"Además, amo el aire libre, <strong>tengo mucha energía para vivir</strong> y soy una planificadora nata de viajes. Mi otra ocupación es el tarot gitano y mi gran sueño es tener una agencia de viajes.",
+    hh:"Mis <em>habilidades</em>",
+    sk:"Microcopy, guías de escritura, localización (PT-ES), arquitectura de información, investigación.",
+    t1:"Estrategia de contenido",t2:"Guía de estilo",t3:"IA Generativa",t4:"Naming",t5:"Accesibilidad",t6:"Voz y tono",t7:"Portugués y español",t8:"MBA en Design Thinking",
+    aria:"Foto de Rafaela en el centro de tres círculos que se superponen: UX, Marketing y Producto",grp:"Destacar un área en el gráfico",mode:"Alternar entre fondo negro y claro"}
+  };
+  var LANGS={pt:"pt-BR",en:"en",es:"es"};
+  var DEP=[
+   {n:"David Hülle",r:"UX/UI Design Leadership | Strategy & Tech",rel:"Supervisionou Rafaela diretamente, Janeiro de 2026",t:"Recomendo fortemente a Rafaela como uma profissional de UX Content de alto nível. Tive o prazer de liderá-la e acompanhar sua evolução, onde ela se destacou não apenas pela técnica impecável em UX Writing e visão estratégica de produto, mas por sua mentalidade inovadora. A Rafa abraçou o uso de Inteligência Artificial de forma protagonista, desenvolvendo soluções para otimizar processos e elevar o patamar de entrega do time. É uma profissional que não espera as mudanças acontecerem; ela as lidera com curiosidade e coragem."},
+   {n:"Jéssica Ribeiro",r:"UX Designer Senior · Mercado Livre",rel:"Trabalhou com Rafaela na mesma equipe, Janeiro de 2026",t:"Trabalhei em vários projetos com a Rafa e ela deixa o dia a dia mais leve e produtivo: é muito organizada, tem bastante autonomia, dá visibilidade do que está fazendo e conduz tudo com clareza e responsabilidade. A Rafa domina a área de conteúdo, mas sua atuação não se limita a isso. Seu interesse por design amplia sua visão e a faz enxergar o todo da experiência que está sendo criada para o usuário, algo raro e que faz muita diferença."},
+   {n:"Gabriela Biscáro",r:"Senior UX Designer · Mercado Pago",rel:"Trabalhou com Rafaela na mesma equipe, Janeiro de 2026",t:"A Rafa é simplesmente uma pessoa excepcional em tudo o que se propõe a fazer. Fizemos alguns trabalhos em dupla no Mercado Pago e posso dizer que sempre foram momentos muito positivos. Além de escrever conteúdos para a experiência do app, ela também era muito proativa em gerar alinhamentos e acordos para cada proposta. Tudo o que eu tenho a dizer sobre a Rafa é muito positivo! Ela trabalha muito bem colaborativamente e sozinha também, pois é muito autônoma."},
+   {n:"Felipe Adriano",r:"Growth Marketing | Google Ads | Meta Ads | B2B & B2C",rel:"Supervisionou Rafaela diretamente, Março de 2023",t:"Rafaela é o tipo de profissional que todo líder gostaria de ter no seu time. Incansável na busca por autodesenvolvimento e conhecimento está sempre disposta a aprender e encarar desafios. Além de ser uma redatora altamente qualificada, consegue navegar em outras áreas com facilidade o que a torna uma profissional multidisciplinar. Possui ótimo relacionamento com os demais colaboradores e se dedica até que os objetivos sejam concluídos. Tem boa capacidade analítica e senso de priorização."},
+   {n:"Nathalia Curvelo",r:"Comunicação Corporativa | Employer Branding | Cultura | People Experience | Comunicação Interna",rel:"Supervisionou Rafaela diretamente, Setembro de 2020",t:"Rafa, uma das coisas que mais admiro em você é seu espírito altamente colaborativo e a sua capacidade de propor soluções rápidas e criativas para qualquer problema. Trabalhar com você é saber que se pode contar com uma profissional hands on, disposta a ajudar no que for preciso, trazendo ideias originais e inovadoras. Isso sem falar na sua escrita encantadoramente impecável e seu sólido conhecimento em automação e toda parte de performance :)"}
+  ];
+  var QC=["var(--ember)","var(--orange)","var(--caramel)","var(--ember)","var(--orange)"];
+  var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  var GO="Ir para";
+  /* carrossel: setas, pontos e rolagem com snap */
+  function Car(track,prev,next,dotsEl){
+    function items(){return Array.prototype.slice.call(track.children)}
+    function step(){var it=items();return it.length>1?it[1].offsetLeft-it[0].offsetLeft:track.clientWidth}
+    function pages(){var it=items();if(!it.length)return 1;var vis=Math.max(1,Math.floor((track.clientWidth+16)/step()));return Math.max(1,it.length-vis+1)}
+    function idx(){var p=pages(),i=Math.round(track.scrollLeft/step());if(track.scrollLeft>=track.scrollWidth-track.clientWidth-4)i=p-1;return Math.min(p-1,Math.max(0,i))}
+    function mark(){var i=idx(),bs=dotsEl.children;for(var k=0;k<bs.length;k++)bs[k].setAttribute('aria-current',k===i?'true':'false');prev.disabled=i===0;next.disabled=i>=bs.length-1}
+    function build(){dotsEl.innerHTML='';var p=pages();for(var i=0;i<p;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',GO+' '+(i+1));b.addEventListener('click',function(){track.scrollTo({left:i*step(),behavior:'smooth'})});dotsEl.appendChild(b)})(i)}mark()}
+    prev.addEventListener('click',function(){track.scrollBy({left:-step(),behavior:'smooth'})});
+    next.addEventListener('click',function(){track.scrollBy({left:step(),behavior:'smooth'})});
+    track.addEventListener('scroll',function(){requestAnimationFrame(mark)},{passive:true});
+    addEventListener('resize',build);build();
+    return build;
+  }
+
+  /* depoimentos (no idioma original) */
+  var car2=document.getElementById('car2');
+  DEP.forEach(function(d,i){
+    var a=document.createElement('article');a.className='tc';
+    var q=document.createElement('span');q.className='q';q.setAttribute('aria-hidden','true');q.textContent='\u201C';q.style.background=QC[i];if(i%3===0)q.style.color='#fff';
+    var p=document.createElement('p');p.textContent=d.t;
+    var w=document.createElement('div');w.className='who';
+    var b=document.createElement('b');b.textContent=d.n;
+    w.appendChild(b);w.appendChild(document.createTextNode(d.r));w.appendChild(document.createElement('br'));w.appendChild(document.createTextNode(d.rel));
+    a.appendChild(q);a.appendChild(p);a.appendChild(w);car2.appendChild(a);
+  });
+
+  /* certificações */
+  var CERT=[["UX Design & Beyond","PUCRS","2025",-1],[null,"Faetec","st",0],["UI design","Intuitive Pixel","st",1],[null,"Descomplica","2021",2],["Product discovery","How Bootcamps","2022",-1],["UX research","Mergo","2022",-1]];
+  var CC=["var(--ember)","var(--orange)","var(--caramel)","var(--ember)","var(--orange)","var(--caramel)"];
+  var certs=document.getElementById('certs');
+  function renderCerts(d){
+    certs.innerHTML='';
+    CERT.forEach(function(c,i){
+      var li=document.createElement('li'),dot=document.createElement('i');dot.style.background=CC[i];dot.setAttribute('aria-hidden','true');
+      var box=document.createElement('div'),b=document.createElement('b'),sm=document.createElement('small');
+      b.textContent=c[3]>=0?d.cn[c[3]]:c[0];
+      sm.textContent=c[1]+(c[2]==='st'?'':', '+c[2]);
+      if(c[2]==='st'){var st=document.createElement('span');st.className='st';st.textContent=d.st;sm.appendChild(st)}
+      box.appendChild(b);box.appendChild(sm);li.appendChild(dot);li.appendChild(box);certs.appendChild(li);
+    });
+  }
+
+  var rebuilds=[];
+  function setLang(l){
+    var d=T[l];GO=d.go;LANGNOW=l;
+    document.querySelectorAll('[data-t]').forEach(function(e){var v=d[e.dataset.t];if(v!==undefined)e.textContent=v});
+    document.querySelectorAll('[data-h]').forEach(function(e){var v=d[e.dataset.h];if(v!==undefined)e.innerHTML=v});
+    root.lang=LANGS[l];
+    document.getElementById('stage').setAttribute('aria-label',d.aria);
+    document.getElementById('mode').setAttribute('aria-label',d.mode);
+    document.getElementById('res').href=d.res;
+    var u=document.getElementById('usr');u.dataset.s=d.us;u.textContent='1'+d.us;
+    [1,2].forEach(function(n){document.getElementById('p'+n).setAttribute('aria-label',d.prev);document.getElementById('n'+n).setAttribute('aria-label',d.next)});
+    document.querySelector('.note').hidden=!d.tn;
+    renderCerts(d);
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+    rebuilds.forEach(function(f){f()});
+    if(curCase){var y=window.scrollY;cv.innerHTML=caseHTML(curCase);afterRender();window.scrollTo(0,y)}
+    try{localStorage.setItem('lang',l)}catch(e){}
+  }
+  rebuilds.push(Car(document.getElementById('car1'),document.getElementById('p1'),document.getElementById('n1'),document.getElementById('d1')));
+  rebuilds.push(Car(car2,document.getElementById('p2'),document.getElementById('n2'),document.getElementById('d2')));
+
+  /* páginas dos cases: ficam dentro deste mesmo arquivo (endereço #projeto-nome-do-case) */
+  var CASES={"guia-conteudo-ifood": {"t": "Guia de Conteúdo e Oficinas", "co": "iFood", "y": "2022", "role": "UX Content Designer", "tools": ["Figma", "Notion", "Google Sheets", "Miro", "Jira"], "tags": ["Estratégia de Conteúdo", "Guia de Estilo", "Logística"], "next": "cross-sell-mercado-pago", "sec": [{"h": "Resumo", "p": ["Atuei na criação de um Guia de Conteúdo para a plataforma de backoffice logístico do iFood, unificando padrões de escrita e aumentando consistência e eficiência. Conduzi pesquisas, auditoria de conteúdo e validação do guia, garantindo aplicabilidade para Product Designers e maior autonomia das equipes na criação de telas alinhadas a boas práticas de UX Writing.", "Em paralelo, facilitei oficinas de conteúdo para Product Designers, com o objetivo de capacitar times a criar microcopies consistentes e dentro das boas práticas. As oficinas ajudaram a fortalecer a autonomia do time e melhorar a consistência de comunicação nas telas entregues."]}, {"h": "Contexto", "dl": [["Desafio:", "diversos times construindo a mesma plataforma logística, gerando inconsistência de comunicação e problemas de navegação que impactavam na performance de entregas. Designers enfrentavam dificuldade em aplicar padrões de microcopy e tom de voz."], ["Oportunidade:", "criar um guia de referência e capacitar os times por meio de oficinas práticas e colaborativas, alinhando expectativas e processos."]]}, {"h": "Processo", "steps": [["Brainstorm e benchmarking", "Defini as principais seções do guia com base em referências públicas e insights internos."], ["Pesquisas qualitativas", "Conversei com Product Designers, Product Managers e usuários da plataforma."], ["Pesquisa quantitativa", "Fiz um levantamento com 75 usuários. Achados: mensagens de erro vagas e pouco confiáveis."], ["Auditoria de conteúdo", "Analisei telas existentes para priorizar pontos críticos."], ["Planejamento e Facilitação", "Criei templates, exercícios e sessões interativas para análise e feedback de telas."], ["Validação e Refinamento", "Conduzi critiques com chapter de Content e stakeholders de Design antes do lançamento."]], "fig": [{"src": "img/ifood-processo.webp", "alt": "Trecho da apresentação do processo de trabalho", "cap": "*Trecho da apresentação do processo de trabalho para o time.", "w": 1600, "h": 969}]}, {"h": "Entregáveis", "ul": ["Auditoria de conteúdo", {"t": "Guia de Conteúdo com:", "sub": ["Orientações de tom e voz", "Definições de ortografia e estilo", "Especificações por componentes", "Boas práticas de escrita UX", "Especificações por formato (datas, endereços, mensagens de erro, toasts...)"]}, "Oficinas práticas com Product Designers", "Sessões de consultoria de conteúdo"]}, {"h": "Impactos", "ul": ["Maior consistência de linguagem", "Redução de retrabalho", "Autonomia das equipes para criar telas alinhadas a boas práticas", "Engajamento de times em torno de UX Writing"]}], "pre": [{"type": "video", "src": "img/ifood-guia.mp4", "poster": "img/ifood-guia-poster.webp", "alt": "Guia de Conteúdo iFood - Preview", "cap": "Imagem ilustrativa da seção de guias de conteúdo de produtos iFood.", "w": 1600, "h": 920}]}, "cross-sell-mercado-pago": {"t": "Estratégia de cross-sell", "co": "Mercado Pago", "y": "2024", "role": "UX Content Designer", "tools": ["Figma", "Gemini", "ChatGPT", "Jira"], "tags": ["IA Generativa", "Microcopy", "Conversão"], "next": "mgm-mercado-pago", "sec": [{"h": "Resumo", "p": ["Atuei na criação de banners de cross-sell para aumentar a abertura de contas no Mercado Pago em telas de pós-compra do Mercado Livre. Conduzi pesquisa, ideação e validação de microcopies para cinco produtos, com testes de leiturabilidade via IA."]}, {"h": "Contexto", "dl": [["Desafio:", "aumentar a abertura de contas no Mercado Pago, aproveitando as telas de pós-compra do Mercado Livre como ponto estratégico de conversão."], ["Oportunidade:", "transformar telas de confirmação de compra no Mercado Livre em pontos de cross-sell, aproveitando a integração entre as marcas."]], "phone": {"imgs": [{"src": "img/cross-tela-1.webp", "alt": "Tela de pós-compra com banner de cross-sell do Mercado Pago: conta que mais rende do Brasil", "cap": "", "w": 748, "h": 1636}, {"src": "img/cross-tela-2.webp", "alt": "Tela de pós-compra com banner de cross-sell do Mercado Pago: empréstimo", "cap": "", "w": 524, "h": 1142}, {"src": "img/cross-tela-3.webp", "alt": "Tela de pós-compra com banner de cross-sell do Mercado Pago: cartão de crédito", "cap": "", "w": 514, "h": 1128}], "cap": "Tela de pós-compra com banner de cross-sell do Mercado Pago"}}, {"h": "Processo", "steps": [["Alinhamento inicial", "Alinhei com o time de Produto sobre objetivos, métricas, produtos e propostas de valor."], ["Benchmark", "Montei um benchmark interno e externo de banners em telas de conclusão de fluxo."], ["Mapeamento da jornada", "Mapeei, junto à dupla de Design, a jornada de finalização de compra."], ["Microcopies", "Criei versões de microcopies para 5 produtos, com variação de CTAs e propostas de valor."], ["Testes com IA", "Usei a IA para refinar as versões a partir de testes de leiturabilidade e tempo de leitura."], ["Critiques", "Conduzi sessões de critiques com liderança técnica e time de UX do Brasil e LATAM."], ["Handoff", "Acompanhei e revisei todo o handoff da entrega, bem como as versões em produção."]], "fig": [{"src": "img/cross-processo.webp", "alt": "Content review das versões", "cap": "*Content review das versões", "w": 2400, "h": 814}]}, {"h": "Entregáveis", "ul": ["Banners criados com variações de propostas de valor e CTAs para **5 produtos-chave**"], "fig": [{"src": "img/cross-handoff.webp", "alt": "Versões entregues no handoff: conteúdo e banners completos", "cap": "*Versões entregues no handoff", "w": 1400, "h": 1650}]}, {"h": "Diferencial", "p": ["**Testes com IA:** as versões de microcopy foram refinadas a partir de testes de **leiturabilidade** e **tempo de leitura** realizados com auxílio de inteligência artificial."]}, {"h": "Impactos", "p": ["O canal de pós-compra passou a ter um share relevante nas aberturas de conta e pedidos de cartão de crédito."]}]}, "mgm-mercado-pago": {"t": "Member Get Member (MGM)", "co": "Mercado Pago", "y": "2024", "role": "UX Content Designer", "tools": ["Figma", "Notion", "Jira", "Google Sheets", "ChatGPT"], "tags": ["Localização", "LATAM", "Growth"], "next": "naming-99-app", "sec": [{"h": "Resumo", "p": ["Atuei em uma estratégia de comunicação do Member Get Member (MGM), programa de indicação do app para Brasil, México, Argentina e Chile.", "O objetivo foi aumentar a clareza e a conversão no convite de novos usuários, destacando as ações necessárias para que tanto quem convida quanto quem é convidado tenham benefícios."], "phone": {"imgs": [], "cap": "Telas do app"}}, {"h": "Contexto", "dl": [["Desafio:", "com o redesenho da Home do app, o acesso ao programa passou a vir apenas por um hub secundário, o que poderia gerar um impacto negativo de 50% nos acessos."]], "p": ["Além disso, apenas 30% dos usuários que chegavam ao hub convidavam outras pessoas. A hipótese era de que a comunicação sobre as regras para receber a recompensa não estava clara."], "dl2": [["Oportunidade:", "reestruturar a comunicação e o posicionamento do programa dentro dos fluxos."]]}, {"h": "Critérios de design", "ul": ["Garantir o compartilhamento de forma simples e rápida", "Componente de leitura rápida e simples", "Adaptabilidade a qualquer fluxo no Mercado Pago e Mercado Livre", "Não interromper a informação do fluxo principal onde for exibido"]}, {"h": "Processo", "steps": [["Alinhamento inicial", "Entendimento de objetivos, critérios e KPIs junto ao time de Produto."], ["Mapeamento de cenários", "Visibilidade de todos os produtos com programas de MGM e fluxos onde eles seriam inseridos."], ["Benchmarkings", "Pesquisa de referências de programas de MGM internas e externas."], ["Desk research", "Estudo de termos no Brasil e no México para garantir clareza e aderência cultural."], ["Reviews e UX Critique", "Sessões colaborativas para ajustes finos entre Desenvolvimento, Produto e UX."], ["Localização", "Revisão do time de localização para as versões hispanas."]]}, {"h": "Entregáveis", "ul": ["Cards com conteúdo variável para Brasil, México, Argentina e Chile", "Modal de detalhamento da dinâmica", "Mensagem de WhatsApp para convidados", "Prévia de handoff dos conteúdos adaptados por país"], "fig": [{"src": "img/mgm-handoff.webp", "alt": "Prévia de handoff dos conteúdos adaptados por país", "cap": "*Prévia de handoff dos conteúdos adaptados por país", "w": 2000, "h": 1060}]}, {"h": "Impactos", "ul": ["Comunicação mais clara sobre benefícios", "Redução de dúvidas e maior confiança no programa", "Posicionamento estratégico em fluxos de maior visibilidade"]}]}, "naming-99-app": {"t": "Naming de produto", "co": "99 App", "y": "2021", "role": "UX Content Designer", "tools": ["Figma", "Notion", "UserTesting", "Hotjar", "Jira"], "tags": ["Nomenclatura", "UX Writing", "Acessibilidade"], "next": "guia-conteudo-ifood", "sec": [{"h": "Resumo", "p": ["Atuei na criação do nome e na comunicação de uma funcionalidade de mobilidade da 99 App, voltada a motoristas parceiros, com foco em clareza, compreensão e percepção de segurança. O projeto incluiu pesquisas, desk research, ideação de nomes e revisão de microcopy."]}, {"h": "Contexto", "dl": [["Desafio:", "comunicação ambígua, em inglês e com nomes que geravam confusão ou problemas legais."], ["Oportunidade:", "criar um nome intuitivo e neutro, reforçar a percepção de segurança e simplificar mensagens do assistente de segurança."]]}, {"h": "Problemas de conteúdo identificados", "ul": ["Nome em inglês pouco familiar", "Uso de termos de concorrentes", "Mensagens ambíguas", "Falsas expectativas jurídicas (\"Corrida Garantida\")"]}, {"h": "Processo", "steps": [["Desk research e análise de comportamento", "Estudo de apps concorrentes e redes sociais de motoristas."], ["Mapeamento de palavras-chave", "Identificação de termos familiares ao dia a dia dos motoristas."], ["Propostas de nomes", "Propostas de nomes e validação junto a stakeholders."], ["Revisão do assistente de segurança", "Simplificação e verificação de legibilidade (ferramenta ALT)."]]}, {"h": "Aprendizados", "ul": ["Pesquisas com usuários são fundamentais para validar nomes", "Em produtos com impacto de segurança, clareza e precisão são prioritárias", "Alinhamento com stakeholders evita riscos legais"]}]}};
+  var BASE_TITLE=document.title,LANGNOW='pt',mainEl=document.querySelector('main'),cv=document.getElementById('caseview'),prevY=0,curCase='';
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+  function fmt(t){return esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
+  var SC=["var(--ember)","var(--orange)","var(--caramel)"];
+  function dotsSvg(){var o='';for(var r=0;r<2;r++)for(var c=0;c<6;c++){var on=(r===0&&c>=3)||(r===1&&c>=2);o+='<circle cx="'+(c*28+14)+'" cy="'+(r*28+14)+'" r="8" '+(on?'style="fill:var(--orange)"':'fill="currentColor" opacity=".16"')+'/>'}return '<svg class="gfx" width="168" height="56" viewBox="0 0 168 56" aria-hidden="true">'+o+'</svg>'}
+  function mediaHTML(m,pre,d){
+    var cap=m.cap?'<figcaption>'+esc(m.cap)+'</figcaption>':'';
+    if(m.type==='video')return '<figure class="fig'+(pre?' pre':'')+'"><video autoplay muted loop playsinline preload="metadata" poster="'+m.poster+'" aria-label="'+esc(m.alt)+'" width="'+m.w+'" height="'+m.h+'"'+(reduce?' controls':'')+'><source src="'+m.src+'" type="video/mp4"></video>'+cap+'</figure>';
+    return '<figure class="fig"><button type="button" class="zoom" data-src="'+m.src+'" data-alt="'+esc(m.alt)+'" aria-label="'+esc(d.zoom)+': '+esc(m.alt)+'"><img loading="lazy" src="'+m.src+'" alt="'+esc(m.alt)+'" width="'+m.w+'" height="'+m.h+'"></button>'+cap+'</figure>';
+  }
+  function phoneHTML(p,d){
+    return '<figure class="phone"><div class="ph-frame"><div class="ph-track">'+p.imgs.map(function(m){return '<img loading="lazy" src="'+m.src+'" alt="'+esc(m.alt)+'" width="'+m.w+'" height="'+m.h+'">'}).join('')+'</div></div><div class="cnav"><button type="button" class="ph-p" aria-label="'+esc(d.phl)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div class="dots ph-d"></div><button type="button" class="ph-n" aria-label="'+esc(d.phn)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>'+(p.cap?'<figcaption>'+esc(p.cap)+'</figcaption>':'')+'</figure>';
+  }
+  function afterRender(){
+    var t=cv.querySelector('.ph-track');
+    if(t)Car(t,cv.querySelector('.ph-p'),cv.querySelector('.ph-n'),cv.querySelector('.ph-d'));
+    var v=cv.querySelector('video');if(v&&!reduce){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){v.controls=true})}
+  }
+  /* ampliar imagem */
+  var lb=document.createElement('div');lb.id='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+  lb.innerHTML='<button type="button" aria-label="Fechar">\u2715</button><img alt="">';document.body.appendChild(lb);
+  var lbImg=lb.querySelector('img'),lbBtn=lb.querySelector('button'),lastFocus=null;
+  function lbOpen(src,alt){lastFocus=document.activeElement;lbImg.src=src;lbImg.alt=alt;lbImg.classList.remove('z');lb.setAttribute('aria-label',alt);lbBtn.setAttribute('aria-label',T[LANGNOW].close);lb.classList.add('on');lb.scrollTop=0;lbBtn.focus()}
+  function lbClose(){lb.classList.remove('on');lbImg.removeAttribute('src');if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+  lbImg.addEventListener('click',function(e){e.stopPropagation();lbImg.classList.toggle('z');lbImg.style.cursor=''});
+  lbBtn.addEventListener('click',lbClose);
+  lb.addEventListener('click',function(e){if(e.target===lb)lbClose()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))lbClose()});
+  cv.addEventListener('click',function(e){var z=e.target.closest&&e.target.closest('.zoom');if(z)lbOpen(z.dataset.src,z.dataset.alt)});
+  function caseHTML(id){
+    var c=CASES[id],d=T[LANGNOW],nx=CASES[c.next];
+    var h='<article class="cv wrap"><a class="cvback" href="#cases"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>'+esc(d.cvb)+'</a>';
+    h+='<header class="cvh">'+dotsSvg()+'<p class="cvco">'+esc(c.co)+', '+esc(c.y)+'</p><h1>'+esc(c.t)+'</h1><div class="tags">'+c.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>';
+    h+='<dl class="meta"><div><dt>'+esc(d.cvr)+'</dt><dd>'+esc(c.role)+'</dd></div><div><dt>'+esc(d.cvt)+'</dt><dd>'+esc(c.tools.join(', '))+'</dd></div></dl></header>';
+    if(d.cvp)h+='<p class="cvnote">'+esc(d.cvp)+'</p>';
+    (c.pre||[]).forEach(function(m){h+=mediaHTML(m,true,d)});
+    c.sec.forEach(function(s){
+      h+='<section class="cvs"><h2>'+esc(s.h)+'</h2>';
+      (s.dl||[]).forEach(function(x){h+='<p><span class="lead">'+esc(x[0])+'</span> '+fmt(x[1])+'</p>'});
+      (s.p||[]).forEach(function(p){h+='<p>'+fmt(p)+'</p>'});
+      (s.dl2||[]).forEach(function(x){h+='<p><span class="lead">'+esc(x[0])+'</span> '+fmt(x[1])+'</p>'});
+      if(s.steps){h+='<ol class="steps">'+s.steps.map(function(x,i){return '<li><i style="background:'+SC[i%3]+'">'+(i+1)+'</i><div><h3>'+esc(x[0])+'</h3><p>'+fmt(x[1])+'</p></div></li>'}).join('')+'</ol>'}
+      if(s.ul){h+='<ul>'+s.ul.map(function(li){return typeof li==='string'?'<li>'+fmt(li)+'</li>':'<li>'+fmt(li.t)+'<ul>'+li.sub.map(function(x){return '<li>'+fmt(x)+'</li>'}).join('')+'</ul></li>'}).join('')+'</ul>'}
+      if(s.phone&&s.phone.imgs.length)h+=phoneHTML(s.phone,d);
+      (s.fig||[]).forEach(function(m){h+=mediaHTML(m,false,d)});
+      h+='</section>';
+    });
+    h+='<p class="conf">*Os dados do projeto são confidenciais.</p>';
+    h+='<a class="cvnext" href="#projeto-'+c.next+'"><span>'+esc(d.cvn)+'</span><strong>'+esc(nx.t)+'</strong></a></article>';
+    return h;
+  }
+  function route(){
+    var m=location.hash.match(/^#projeto-([a-z0-9-]+)$/);
+    if(m&&CASES[m[1]]){
+      if(!curCase&&!mainEl.hidden)prevY=window.scrollY;
+      var first=curCase!==m[1];
+      curCase=m[1];cv.innerHTML=caseHTML(m[1]);afterRender();cv.hidden=false;mainEl.hidden=true;
+      document.title=CASES[curCase].t+' – Rafaela Siqueira';
+      if(first){window.scrollTo(0,0);var h=cv.querySelector('h1');if(h){h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}
+    }else if(curCase){
+      curCase='';cv.hidden=true;cv.innerHTML='';mainEl.hidden=false;document.title=BASE_TITLE;
+      var id=location.hash.slice(1),el=id&&document.getElementById(id);
+      if(el)el.scrollIntoView();else window.scrollTo(0,prevY);
+    }
+  }
+  addEventListener('hashchange',route);
+
+  var start="";
+  try{start=localStorage.getItem('lang')||""}catch(e){}
+  if(!T[start]){var n=(navigator.language||"pt").slice(0,2);start=T[n]?n:"pt"}
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.l)})});
+  setLang(start);
+  route();
+
+  /* tema: começa no preto; o botão alterna */
+  var theme="dark";
+  try{theme=localStorage.getItem('theme')||"dark"}catch(e){}
+  root.setAttribute('data-theme',theme);
+  document.getElementById('mode').addEventListener('click',function(){
+    theme=theme==="dark"?"light":"dark";root.setAttribute('data-theme',theme);
+    try{localStorage.setItem('theme',theme)}catch(e){}
+  });
+
+  /* palavras do título acendem o círculo correspondente; sozinho, o ciclo roda em loop */
+  var st=document.getElementById('stage'),h1=document.getElementById('h1'),order=['u','m','p',null],oi=0,timer,paused=false;
+  function set(f){
+    st.classList.remove('f-u','f-m','f-p');if(f)st.classList.add('f-'+f);
+    h1.querySelectorAll('.w').forEach(function(w){w.classList.toggle('on',w.dataset.f===f)});
+  }
+  function run(){clearInterval(timer);if(reduce)return;timer=setInterval(function(){if(paused)return;oi=(oi+1)%order.length;set(order[oi])},2400)}
+  function hold(e){var w=e.target.closest&&e.target.closest('.w');if(w){paused=true;set(w.dataset.f)}}
+  function free(e){if(e.target.closest&&e.target.closest('.w')){paused=false;set(order[oi])}}
+  h1.addEventListener('pointerover',hold);h1.addEventListener('focusin',hold);
+  h1.addEventListener('pointerout',free);h1.addEventListener('focusout',free);
+  h1.addEventListener('click',hold);
+  setTimeout(function(){set(order[0]);run()},2300);
+
+  /* leve paralaxe com o mouse */
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    var raf=0;
+    document.querySelector('.hero').addEventListener('pointermove',function(e){
+      if(raf)return;raf=requestAnimationFrame(function(){raf=0;var r=st.getBoundingClientRect();
+        var x=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width/2+200)));
+        var y=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height/2+200)));
+        st.style.setProperty('--px',x.toFixed(3));st.style.setProperty('--py',y.toFixed(3))})});
+  }
+
+  /* entrada ao rolar, com trava de segurança: se o navegador não avisar, tudo aparece */
+  var rv=document.querySelectorAll('.rv'),stats=document.getElementById('stats'),probe=h1,alive=false;
+  function count(){
+    stats.querySelectorAll('b').forEach(function(b){
+      var n=+b.dataset.n,t0=null;
+      if(reduce)return;
+      (function f(t){t0=t0||t;var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);b.textContent=Math.round(n*e)+b.dataset.s;if(p<1)requestAnimationFrame(f)})(performance.now());
+    });
+  }
+  function showAll(){rv.forEach(function(e){e.classList.add('in')})}
+  if('IntersectionObserver' in window){
+    try{
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(!e.isIntersecting)return;
+        if(e.target===probe){alive=true;return}
+        if(e.target===stats)count();else e.target.classList.add('in');
+        io.unobserve(e.target);
+      })},{threshold:.15});
+      root.classList.add('js');
+      io.observe(probe);rv.forEach(function(e,i){e.style.transitionDelay=(i%2)*120+'ms';io.observe(e)});io.observe(stats);
+      setTimeout(function(){if(!alive){showAll()}},1500);
+    }catch(e){showAll()}
+  }
+})();
+</script>
+</body>
+</html>
